@@ -41,7 +41,8 @@ const GLANCE_LABELS: [keyof ProjectGlance, string][] = [
   ['user', 'Who it’s for'],
   ['bet', 'The bet'],
   ['cut', 'What I cut'],
-  ['outcome', 'Outcome'],
+  ['win', 'What winning looks like'],
+  ['outcome', 'What happened'],
 ];
 
 function isExternal(href: string) {

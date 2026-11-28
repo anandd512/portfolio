@@ -19,6 +19,7 @@ glance:
   user: Me, mostly. And anyone with arrow keys and five minutes.
   bet: A small, well-known problem with hidden depth would expose the edges fast.
   cut: Sound, levels and touch controls. Ghost behaviour and game feel were the point.
+  win: It feels like Pacman, not just runs like it. And I come out knowing what to hand to AI and what to keep for myself.
   outcome: A playable game, and the confidence to build CardArena.
 embedUrl: /play/pacman/
 demoUrl: /play/pacman/
@@ -37,18 +38,26 @@ techStack:
   - CSS
 ---
 
-## The story
+## Reading about it wasn't enough
 
-When AI-assisted development got genuinely good, I didn't want to read about it. I wanted to feel where it shines and where it fails. So I picked a small, well-understood problem with hidden depth: **Pacman**.
+When AI-assisted development got genuinely good, everyone had an opinion about it. I didn't want another opinion. I wanted to feel, with my own hands, where it shines and where it falls over.
 
-It looks simple. It isn't. Each ghost runs different pursuit logic: the red one chases you, the pink one tries to ambush where you're heading, and the cyan one mostly wanders. That interplay is what makes the game feel alive. Recreating it meant getting collisions, tile-grid movement and ghost behaviour genuinely right.
+## Why a "simple" game
+
+Toy examples hide the hard parts, and big projects hide them under everything else. I needed something small enough to finish in a week, but deep enough to fight back. **Pacman** looks simple. It isn't.
+
+Each ghost runs different pursuit logic. The red one chases you, the pink one tries to ambush where you're heading, and the cyan one mostly wanders. That interplay is what makes the game feel alive. Getting it right meant getting collisions, tile-grid movement and ghost behaviour right too, which is exactly where "it compiles" and "it's fun" part ways.
+
+## The bar
+
+Not "does it run", but **does it feel like Pacman?** Do the ghosts feel like they're hunting you, and does a near-miss make you flinch? I cut sound, levels and touch controls so all the effort went into that.
 
 ## What it taught me
 
-- **Directing AI the way a senior engineer directs a team**: clear specs in, working code out, review everything.
-- **Where AI accelerates** (boilerplate, well-documented patterns) **and where judgment is irreplaceable** (game feel, edge cases, architecture).
-- **Confidence.** Shipping this is what convinced me a multiplayer platform was achievable, one milestone at a time.
+- **Direct AI the way a senior engineer directs a team.** Clear specs in, working code out, review everything.
+- **Where AI accelerates, and where judgment is irreplaceable.** Boilerplate and well-documented patterns flew. Game feel, edge cases and architecture still needed me.
+- **Confidence.** Shipping this is what convinced me a real-time multiplayer platform was achievable, one milestone at a time.
 
-## Outcome
+## What happened
 
 A fully playable game, and a way of building I've used on every project since. The arrow keys still work. Try it above.

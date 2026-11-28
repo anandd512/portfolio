@@ -98,7 +98,7 @@ accent: '#hex'            # tints card, screenshot frame, labels
 tags: [string]
 cover: { src, alt }
 gallery: [{ src, alt, caption? }]
-glance: { problem, user, bet, cut, outcome }   # "At a glance" panel
+glance: { problem, user, bet, cut, win, outcome }   # "At a glance" panel; win = "What winning looks like"
 demoUrl, demoLabel, repoUrl
 embedUrl                  # optional playable iframe; replaces the cover on the detail page
 buildMetrics: [{ label, value }]
@@ -106,8 +106,17 @@ techStack: [string]
 aiModels: [string]        # only models actually used
 ```
 
-Body: `## The story` / `## What I built` / `## Decisions & trade-offs` / `> pull-quote` /
-`## Outcome` / optional `## What's next`.
+Body: every project follows the same product-story arc, but **never with framework words as
+headings**. Each section gets a light, project-specific heading instead:
+
+1. Where it started (discovery) → 2. What hurt (pain points, as bullets) → 3. The bet (strategy
+and what was cut) → 4. What winning looks like (success in user-value terms) → 5. `## What I built`
+→ `> pull-quote` → 6. optional `## Trade-offs I'd make again` → 7. `## What happened` and optional
+`## What's next`.
+
+Success (`glance.win` and section 4) is about value to the person using it. No engineering or
+quality KPIs (crash rates, test counts, latency) and no forced numbers. Quality is fine when it's
+phrased as a user benefit. See `_TEMPLATE.md`.
 
 ### 4c. `/content/blog/*.md`
 
@@ -192,17 +201,29 @@ channels so `rgb(var(--x) / <alpha>)` works. Tailwind maps them to `paper`, `pap
 
 Facts verified against the repos:
 
-- **Artha:** Windows (Electron) + iOS (Expo / React Native). Optional zero-knowledge sync via Azure
-  Functions + Cosmos DB (server only sees ciphertext). AI models from commit history. Live stock price
-  sync was removed, so it is not claimed.
+- **Sign-in across apps (checked against the live `/api/auth/config` or `/api/auth/providers`,
+  Nov 2026):** CardArena, chessroads, Drawesome and Artha all offer **Microsoft or an emailed
+  one-time code**. Google exists in code but is switched off everywhere, so it is not claimed.
+  Sign-in is optional in every app.
+- **Artha:** Windows (Electron) + iOS (Expo / React Native). Desktop-only cash-flow ledger (AI reads
+  PDF/CSV/photo statements, every line kept visible, transfers matched exactly across accounts,
+  budgets, savings goal). Optional zero-knowledge sync via Azure Functions + Cosmos DB: passwordless
+  sign-in since v0.2.0, a random data key that new devices get by approval (matching 6-digit code)
+  or a recovery key. AI models from commit history. Live stock price sync was removed, so it is not claimed.
 - **CardArena:** plain JavaScript client + Node/Express/Socket.IO. Server-authoritative state with
-  per-seat views; bots take over dropped seats; rooms are in memory.
-- **chessroads:** a single `index.html` on GitHub Pages (no server, no build, no longer installable or
-  offline). Move rules are the app's own code; move search is Stockfish 19 light (WebAssembly, Web Worker,
-  loaded on first use). Content from the embedded data: 4,251 puzzles, 26 repertoire lines, 12 traps,
-  12 + 8 lessons, 3,865 encyclopedia lines. Sessions are "about 30 minutes"; target players 1400–1900.
-  All 41 review issues fixed. AI model from commit trailers: Claude Opus 5.5.
-- **Drawesome:** text-to-diagram requires a connected AI model.
+  per-seat views; rooms are in memory. Nov 2026 redesign: invite links (`/t/<code>`), table lobby with
+  seat choice and per-seat AI, rematch / swap partners, optional sign-in, mutual friends with a
+  friends-only leaderboard, installable. The AI never sees other hands and beats the old bots in about
+  88% of Judgement rounds and 82% of decided Dehla Pakad rounds. Marvel avatars and arcade music were
+  removed; never show them in screenshots.
+- **chessroads:** a single `index.html` on GitHub Pages (no build, no longer installable or offline),
+  plus an optional Azure Functions backend for accounts and progress sync. Move rules are the app's own
+  code; move search is Stockfish 19 light (WebAssembly, Web Worker, loaded on first use). Content from
+  the embedded data: 4,251 puzzles, 26 repertoire lines, 12 traps, 12 + 8 lessons, 3,865 encyclopedia
+  lines. Sessions are "about 30 minutes"; target players 1400–1900. All 41 review issues fixed. The
+  review personas were simulated; always say so. AI model from commit trailers: Claude Opus 5.5.
+- **Drawesome:** text-to-diagram requires a connected AI model. Optional sign-in backs up drawings and
+  syncs them across devices; it works fully signed out.
 - **Pacman:** DOM grid (not canvas). Red ghost chases, pink ambushes, cyan mostly wanders.
 
 The full copy for each project lives in its Markdown file; the full site copy lives in `src/lib/site.ts`.

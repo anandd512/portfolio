@@ -1,6 +1,6 @@
 ---
 title: chessroads
-summary: A chess trainer that turns "get better at chess" into one 30-minute session a day, with a 24-week plan, real puzzles, a repertoire and Stockfish explaining your mistakes.
+summary: A chess trainer that turns "get better at chess" into one 30-minute session a day, with a 24-week plan, real puzzles, and Stockfish showing you why a move fails.
 date: '2026-11'
 role: Product · Design · Build
 status: Live
@@ -25,8 +25,9 @@ glance:
   problem: Improving players have endless puzzles, courses and videos, and no idea what to do today.
   user: Players rated roughly 1400–1900 online who play regularly but have stopped improving.
   bet: A fixed plan of short daily sessions beats a library of disconnected tools.
-  cut: Accounts, servers and a build step. One web page, with progress kept in your browser.
-  outcome: A free 24-week course with over 4,000 puzzles, 26 repertoire lines and 20 lessons, running entirely in the browser.
+  cut: Choice. No menu of 50 courses, no mandatory account, no build step. One page and one road.
+  win: You sit down with half an hour, know exactly what to do, and what you learned in week three is still there in month five.
+  outcome: A free 24-week course that runs in any browser, with optional sign-in so your progress follows you from laptop to phone.
 demoUrl: https://anandd512.github.io/chessroads/
 demoLabel: Start training
 repoUrl: https://github.com/anandd512/chessroads
@@ -39,6 +40,8 @@ buildMetrics:
     value: 3,865
   - label: Engine
     value: Stockfish 19, in your browser
+  - label: Sync
+    value: Optional, no passwords
   - label: Runs on
     value: Any modern browser
 techStack:
@@ -48,38 +51,57 @@ techStack:
   - Web Workers
   - localStorage
   - GitHub Pages
+  - Azure Functions
+  - Cosmos DB
   - Node (content validator)
 aiModels:
   - Claude Opus 5.5
 ---
 
-## The story
+## Half an hour and no idea what to do with it
 
-Chess improvement advice is always the same: do puzzles, learn your openings, play longer games, review them. All true, and none of it tells you what to do when you sit down tonight with half an hour. So most people bounce between random puzzles, opening videos and blitz, and their rating stalls.
+Ask anyone how to get better at chess and you get the same list: do puzzles, learn your openings, play longer games, review them. All true. None of it tells you what to do tonight, when you sit down with thirty minutes and a cup of tea.
 
-**chessroads** answers that one question. It's a 24-week road from roughly 1600 to 2000, broken into sessions of about 30 minutes. Open it, do today's session, close it. The plan moves on, and you never have to decide what to study next.
+So most improving players bounce around. A few random puzzles, half an opening video, then "just one" blitz game that somehow turns into twelve. The rating doesn't move.
+
+## Too much chess, not enough plan
+
+- **Decision fatigue.** There's more good material than anyone could finish. Picking what to study eats the time you meant to study with.
+- **Nothing connects.** Puzzles, openings and endgames live in different apps, so nothing builds on last week.
+- **Feedback that doesn't teach.** Most puzzle apps mark a wrong move with a red X. Why it was wrong is left as an exercise for the reader.
+- **It doesn't stick.** The line you learned in March is gone by May.
+
+## The bet: a road, not a library
+
+Instead of another library, build a **road**: 24 weeks from roughly 1600 to 2000, broken into sessions of about 30 minutes. Each week has a theme (forks, pins, the back rank, rook endgames…) and a checkpoint like "Hold the Philidor draw". Open it, do today's session, close it. The plan moves on, and you never have to decide what's next.
+
+The hardest part was what to leave out. No course catalogue, no ads, no sign-up wall. The whole app, including every puzzle, line and lesson, is a single page on GitHub Pages.
+
+## What a good day looks like
+
+You open chessroads, it tells you what to do, and half an hour later you close it knowing you did the right work. Mistakes come back until they stop being mistakes. And if you train on the laptop in the evening and on your phone on the commute, it's the same road on both.
 
 ## What I built
 
-- **A 24-week plan.** Each week has a theme (forks, pins, the back rank, rook endgames…), a checkpoint like "Hold the Philidor draw", and seven sessions: tactics and study, real games to play and review, and a review day.
-- **Puzzles that explain themselves.** Over 4,000 positions from real games in the Lichess open database, across 54 themes, plus an adaptive puzzle rating. A wrong move isn't just a red X: Stockfish plays the reply that refutes it, and the coach tells you what it costs.
-- **A repertoire that explains itself.** 26 lines for White and Black, with a reason for every move you play, learn and drill modes, spaced repetition, and good alternatives accepted. Twelve opening traps, and an encyclopedia of 3,865 named lines you can play from either side.
-- **Lessons you play, not just read.** 12 middlegame and 8 endgame lessons with demos, quizzes and find-the-move positions. The endgames end with drills against Stockfish: mate with king and rook, win the Lucena, hold the Philidor.
-- **Mistakes come back.** Missed puzzles and learned lines return on a spaced-repetition schedule, so what you learn this week is still there in month five.
+- **Seven sessions a week.** Tactics plus a study task, real rapid games to play and review with a thinking routine, and a review day for anything due.
+- **Puzzles that explain themselves.** Over 4,000 positions from real games in the Lichess open database, across 54 themes, with an adaptive puzzle rating. Play a wrong move and Stockfish plays the reply that refutes it, while the coach tells you what it costs.
+- **A repertoire that explains itself.** 26 lines for White and Black, with a reason for every move. Learn mode, drill mode, spaced repetition, and good alternative moves accepted instead of punished. Plus twelve opening traps and an encyclopedia of 3,865 named lines to play from either side.
+- **Lessons you play, not just read.** 12 middlegame and 8 endgame lessons with demos, quizzes and find-the-move positions. Endgames finish with drills against Stockfish: mate with king and rook, win the Lucena, hold the Philidor.
+- **Progress that follows you.** No account needed, since progress lives in your browser. Want it on every device? Sign in with Microsoft or a six-digit code sent to your email, with no password, and your progress syncs. You can see when it last synced, download your data, or delete it all from the same screen.
 
 > The hardest part of getting better isn't the training. It's deciding what to train today.
 
-## Decisions & trade-offs
+## Earning the right to be called a coach
 
-- **One page, no server.** The whole app, including every puzzle, line and lesson, is a single HTML file on GitHub Pages. No account, no sign-up, no ads. Progress stays in your browser, and you can export it any time.
-- **A real engine, loaded only when needed.** I started with a small home-made engine, then swapped in Stockfish 19 light (about 1.8 MB of WebAssembly). It loads the first time a board needs it and runs in a Web Worker, so the page never freezes. The single-threaded build needs no special server headers, which is what lets it run on GitHub Pages as is.
-- **Honest coaching over confident coaching.** The coach measures what an exchange really costs before it says you lost material, and in plan exercises it says "not the idea of this lesson" instead of calling a reasonable move a blunder. Every find-the-move answer was checked with Stockfish, and equally good moves are accepted too.
-- **Reviewed like a real product.** I ran a full product and UX review with two simulated personas, a grandmaster and a novice, and replayed every line, lesson and puzzle with the app's own chess code. It turned up 41 issues, from dead-end puzzles to progress counts that read 29/26. All 41 are fixed.
-- **A validator for the content.** A Node script replays every opening line, puzzle and lesson position, checks the plan's references, and warns about any move without an explanation.
+In a learning product, one false "you lose a knight" costs more trust than a crash. So I treated accuracy as the main feature:
 
-## Outcome
+- **Honest coaching.** The coach works out what an exchange really costs before saying you lost material, and calls a reasonable move "not the idea of this lesson" instead of a blunder.
+- **Reviewed like a real product.** A full product and UX review with two simulated personas, a grandmaster and a novice, found 41 issues, from puzzles with no way out to progress counts that read 29/26. All 41 are fixed.
+- **Sync that never loses your work.** Signing in on a new device never overwrites a rating you earned, and chessroads asks before combining anyone else's progress with yours.
 
-A complete, free training course that fits in one web page and runs on a laptop, tablet or phone. The biggest lesson: in a learning product, accuracy is the feature. One false "you lose a knight" costs more trust than a crash.
+## What happened
+
+A complete, free training course that fits in one web page, now with progress that follows you between devices. The question I set out to answer, "what should I do tonight?", has a one-button answer. The biggest lesson: in a learning product, accuracy is the feature.
 
 ## What's next
 

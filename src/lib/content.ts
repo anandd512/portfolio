@@ -20,6 +20,8 @@ export type ProjectGlance = {
   user?: string;
   bet?: string;
   cut?: string;
+  /** What success means for the person using it, in plain words. Value, not engineering KPIs. */
+  win?: string;
   outcome?: string;
 };
 

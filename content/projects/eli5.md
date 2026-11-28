@@ -1,6 +1,6 @@
 ---
 title: ELI5
-summary: A browser extension that explains unfamiliar terms right where you're reading, at the depth you need, using your own AI model.
+summary: A browser extension that explains unfamiliar terms right where you're reading, simple and technical side by side, using your own AI model.
 date: '2026-08'
 role: Product · Design · Build
 status: Chrome & Edge extension
@@ -22,7 +22,8 @@ glance:
   problem: Looking up a term means leaving the page, losing focus, and landing on an answer that's either too shallow or too dense.
   user: Anyone reading outside their comfort zone, which is everyone, some of the time.
   bet: Bring the explanation to the reader, and let them slide between simple and deep without starting over.
-  cut: A backend. Your key, your model, your device.
+  cut: A backend and an account. Your key, your model, your device.
+  win: You finish the article you started, and actually understand it, without opening a single new tab.
   outcome: A reading companion that turns one-off lookups into a personal glossary.
 demoUrl: https://github.com/anandd512/ELI5#setup
 demoLabel: Install (2 min)
@@ -46,33 +47,48 @@ aiModels:
   - GPT 5.4–5.6
 ---
 
-## The story
+## The tab tax
 
-The internet is full of acronyms and jargon. Every time I hit an unfamiliar term, looking it up meant leaving the page, breaking focus, and landing on an answer that was either a one-liner or a textbook.
+The internet is full of acronyms and jargon. Every time I hit an unfamiliar term, I paid the same small tax: open a new tab, search, skim, come back, and try to remember which paragraph I was on. Do that five times in one article and you've stopped reading it.
 
-So I built **ELI5**, a browser extension that brings the explanation to me instead. Select a term, right-click, and a side panel streams an explanation next to the page: a plain-language version, the technical detail, examples, notes, and reputable links.
+## Wrong altitude, every time
+
+Leaving the page was only half the problem. The answers were rarely the right size:
+
+- **Too shallow.** A one-line definition that uses two more words I don't know.
+- **Too dense.** A textbook entry written for people who already understand it.
+- **No way to adjust.** If the first answer misses, you start a whole new search from scratch.
+
+When I sketched out who'd want this, the readers wanted opposite things. A curious newcomer wants an analogy they can picture. A technical reader wants the precise detail and a source. Someone handling sensitive material wants none of it routed through a stranger's server.
+
+## The bet: bring the explanation to the page, at both depths
+
+Instead of making people pick a level before they understand the term, give them **simple and technical together** and let them slide between the two. Keep it next to the page, not in a new tab. And let people bring their own model, so their reading and their key stay on their device.
+
+## What good looks like
+
+You select a word, glance at the side panel, and keep reading. If it's too simple, you go deeper. If it's too dense, you go simpler. You never lose your place. Over time, the terms you looked up turn into a glossary of things you now understand.
 
 ## What I built
 
-- **Right-click and typed lookups**, for terms on the page and ones you just thought of.
-- **Five-part answers** that pair a simple on-ramp with accurate technical depth.
-- **Simpler, Standard and Deeper controls**, plus contextual follow-up questions.
-- **Pins, history, and Markdown/CSV export**, which turn one-off lookups into a personal glossary.
+- **Right-click and typed lookups**, for words on the page and ones you just heard somewhere.
+- **Five-part answers** that go from a plain-language on-ramp to accurate technical detail, examples, notes, and reputable links.
+- **Simpler, Standard and Deeper controls**, plus follow-up questions that remember the conversation.
+- **Pins, history, and Markdown or CSV export**, which turn one-off lookups into a personal glossary.
 - **Bring-your-own Azure OpenAI model**, with credentials stored locally and no application backend.
-- **Streaming, safe rendering, guided onboarding and human-readable errors**, so it feels instant and trustworthy.
+- **Streaming, safe rendering, guided setup and human-readable errors**, so it feels instant and trustworthy.
 
 > The best explanation is the one you don't have to leave the page for.
 
-## Decisions & trade-offs
+## What I learned the hard way
 
-- **Depth is a slider, not a setting.** Showing the simple and technical versions together serves newcomers and experts without forcing a choice before you understand the term.
-- **Accuracy beats charm.** Analogies only appear when they genuinely help. Forcing one for every proper noun produced memorable but misleading answers.
-- **Privacy is part of the product.** You connect your own model, and your credentials and history stay on your device.
-- **Respect the browser's rules.** The side panel opens synchronously on the click, then starts the lookup, which keeps the flow working within Chromium's constraints.
+- **Accuracy beats charm.** Early versions always opened with a kid-style analogy. For a book title or a person's name, that produced answers that were memorable and wrong. Now analogies only appear when they genuinely help.
+- **Meet people where the question starts.** Selection-only lookups missed a whole category: things you hear, not read. A type-to-explain box caught those.
+- **Small platform rules can break the core experience.** Chromium only lets the side panel open in direct response to a click. Waiting even briefly for saved settings first quietly broke "open on click". Now the panel opens instantly and then starts the lookup.
 
-## Outcome
+## What happened
 
-A Chromium extension that cuts the context-switching out of reading and turns fleeting questions into a reusable learning history. The product insight that stuck: the right explanation isn't simpler or deeper. It's the one that lets you move between both without losing your place.
+A Chromium extension that takes the context-switching out of reading and quietly turns fleeting questions into a learning history. The insight that stuck: the right explanation isn't simpler or deeper. It's the one that lets you move between both without losing your place.
 
 ## What's next
 

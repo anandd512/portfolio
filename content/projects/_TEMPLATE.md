@@ -27,6 +27,7 @@ glance:                 # the PM-lens "At a glance" panel. Any field can be omit
   user: Who it's for.
   bet: The one assumption the product rests on.
   cut: What you deliberately left out.
+  win: What success means for the person using it. Value, not engineering KPIs; no forced numbers.
   outcome: What happened.
 demoUrl: https://your-live-demo.example.com   # optional; shows a "Try it" button
 demoLabel: Try it live                        # optional; customize for installs, downloads, etc.
@@ -44,24 +45,49 @@ aiModels:               # optional; only list models you actually used
   - Model name
 ---
 
-## The story
+<!--
+Every project tells the same product story, in this order, but NEVER with these
+words as headings. Give each section a light, project-specific heading instead
+(e.g. "The group chat outlived the card table", "Three small taxes").
 
-Set the scene. What problem, for whom, and why you cared enough to build it.
+  1. Where it started  : the moment you noticed the problem (discovery)
+  2. What hurt         : the concrete pain points, as bullets
+  3. The bet           : the strategy, and what you cut to protect it
+  4. What winning is   : success in user-value terms, not engineering metrics
+  5. What I built      : capabilities, each tied to a pain above
+  6. Trade-offs        : optional, the calls you'd make again
+  7. What happened     : the honest outcome, then optional "What's next"
+-->
+
+## Where it started (rename me)
+
+The moment you noticed the itch. Who had it, and why you cared.
+
+## What hurt (rename me)
+
+- The concrete pain points, one per bullet.
+
+## The bet (rename me)
+
+The one idea the product rests on, and what you cut to protect it.
+
+## What winning looks like (rename me)
+
+One or two sentences, in terms of what the user gets. No KPIs.
 
 ## What I built
 
-- Bullet the key capabilities.
-- Keep them outcome-oriented, not feature dumps.
+- Bullet the key capabilities, each answering a pain above.
 
-## Decisions & trade-offs
+> A pull-quote: the one line you'd want a reader to remember.
 
-- The interesting product or engineering call you made, and why.
+## Trade-offs I'd make again
 
-> A pull-quote: the one line you'd want a hiring manager to remember.
+- Optional. The interesting product calls, and why.
 
-## Outcome
+## What happened
 
-What happened. What you learned.
+The honest outcome, and what you learned.
 
 ## What's next
 
