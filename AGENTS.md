@@ -111,8 +111,10 @@ headings**. Each section gets a light, project-specific heading instead:
 
 1. Where it started (discovery) → 2. What hurt (pain points, as bullets) → 3. The bet (strategy
 and what was cut) → 4. What winning looks like (success in user-value terms) → 5. `## What I built`
-→ `> pull-quote` → 6. optional `## Trade-offs I'd make again` → 7. `## What happened` and optional
-`## What's next`.
+→ `> pull-quote` → 6. optional `## Trade-offs I'd make again` → 7. `## What happened`.
+
+**Never mention version numbers or what's next.** No "version 3.4", no `## What's next` section, no roadmap or
+upcoming-feature lists. Describe only what each product does today.
 
 Success (`glance.win` and section 4) is about value to the person using it. No engineering or
 quality KPIs (crash rates, test counts, latency) and no forced numbers. Quality is fine when it's

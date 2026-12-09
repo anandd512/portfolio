@@ -90,6 +90,3 @@ You select a word, glance at the side panel, and keep reading. If it's too simpl
 
 A Chromium extension that takes the context-switching out of reading and quietly turns fleeting questions into a learning history. The insight that stuck: the right explanation isn't simpler or deeper. It's the one that lets you move between both without losing your place.
 
-## What's next
-
-Today it installs as an unpacked extension. A Chrome Web Store listing would make it a one-click install.

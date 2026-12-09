@@ -56,7 +56,7 @@ words as headings. Give each section a light, project-specific heading instead
   4. What winning is   : success in user-value terms, not engineering metrics
   5. What I built      : capabilities, each tied to a pain above
   6. Trade-offs        : optional, the calls you'd make again
-  7. What happened     : the honest outcome, then optional "What's next"
+  7. What happened     : the honest outcome. Never add version numbers or a "What's next" / roadmap section.
 -->
 
 ## Where it started (rename me)
@@ -89,6 +89,3 @@ One or two sentences, in terms of what the user gets. No KPIs.
 
 The honest outcome, and what you learned.
 
-## What's next
-
-Optional. The honest next step.

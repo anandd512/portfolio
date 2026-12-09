@@ -109,6 +109,3 @@ The first version did exactly that and nothing more. My group started playing ag
 
 The original success test was simple: my college group plays together again. Met. Round two added invites, rematches and friends, so a game now starts the way it used to: someone says "one round?" and everyone's in.
 
-## What's next
-
-Rooms live in memory, which keeps everything fast, but a redeploy ends any game in progress. Saving rooms is next, then a third game, with the same one-minute path from link to first hand.
