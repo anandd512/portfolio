@@ -13,42 +13,49 @@ tags:
   - Chess
 cover:
   src: /projects/chessroads/cover.webp
-  alt: A forks puzzle in chessroads after a wrong move. A red arrow shows the opponent's reply, and the coach says "Not the move. Your opponent replies cxd5. Material stays level for now, but your position falls apart."
+  alt: A forks puzzle in chessroads after a wrong move. A red arrow shows the opponent's reply, and the coach says "Not the move. Your opponent replies Kxf2, and you come out about 4 pawns down."
 gallery:
+  - src: /projects/chessroads/games.webp
+    alt: The Your games screen in chessroads. Imported games from Chess.com and Lichess, with a diagnosis that names the biggest leak ("left material hanging") and a button to practise it, and an openings check that says "You left your Italian Game line at move 7".
+    caption: Import your games and chessroads tells you your biggest leak, and where your opening preparation broke.
+  - src: /projects/chessroads/mine.webp
+    alt: A puzzle built from the player's own game. The coach says "Solved first try. In your game you played Nbd2. Bh4 was stronger, by about 4.2 pawns."
+    caption: Your own mistakes come back as puzzles until you solve them cleanly.
   - src: /projects/chessroads/line.webp
     alt: Learning the Giuoco Piano in chessroads. A green arrow shows the next move, and a note explains that Black mirrors you with Bc5.
     caption: Every move in the repertoire comes with a reason, so you learn plans instead of memorising moves.
   - src: /projects/chessroads/today.webp
-    alt: The Today screen in dark mode, showing Week 1 of the 24-week road, today's three tasks and the weekly checkpoint.
-    caption: Open it, do today's session, close it. The plan remembers where you are.
+    alt: The Today screen in dark mode, showing Week 1 of the 24-week road, today's three tasks, the weekly checkpoint with what it takes to pass, and a card to train on your own games.
+    caption: Open it, do today's session, close it. The plan remembers where you are, and every checkpoint is measured.
 glance:
-  problem: Improving players have endless puzzles, courses and videos, and no idea what to do today.
-  user: Players rated roughly 1400–1900 online who play regularly but have stopped improving.
-  bet: A fixed plan of short daily sessions beats a library of disconnected tools.
-  cut: Choice. No menu of 50 courses, no mandatory account, no build step. One page and one road.
-  win: You sit down with half an hour, know exactly what to do, and what you learned in week three is still there in month five.
-  outcome: A free 24-week course that runs in any browser, with optional sign-in so your progress follows you from laptop to phone.
+  problem: Improving players have great tools for playing, reviewing and practising, and nothing that turns last night's mistakes into tonight's training.
+  user: Players rated roughly 1400–1900 online who play a lot but have stopped improving.
+  bet: A short daily plan that learns from the games you already play beats a library of tools you have to stitch together yourself.
+  cut: A second place to play. No course catalogue, no mandatory account, no server. You keep playing where you love playing; chessroads does the training around it.
+  win: You sit down with half an hour, know exactly what to do, and the positions you practise are the ones you got wrong last night.
+  outcome: A free 24-week course that runs in any browser. It imports your Chess.com or Lichess games, turns your mistakes into puzzles, checks your openings and measures every weekly checkpoint.
 demoUrl: https://anandd512.github.io/chessroads/
 demoLabel: Start training
 repoUrl: https://github.com/anandd512/chessroads
 buildMetrics:
   - label: Plan
     value: 24 weeks, 7 sessions each
+  - label: Your games
+    value: Chess.com, Lichess or PGN
   - label: Puzzles
-    value: 4,000+ from Lichess
+    value: 4,000+ from Lichess, plus your own
   - label: Named opening lines
     value: 3,865
   - label: Engine
     value: Stockfish 19, in your browser
   - label: Sync
     value: Optional, no passwords
-  - label: Runs on
-    value: Any modern browser
 techStack:
   - JavaScript
   - HTML (single file)
   - Stockfish 19 (WebAssembly)
   - Web Workers
+  - Chess.com and Lichess public APIs
   - localStorage
   - GitHub Pages
   - Azure Functions
@@ -58,53 +65,61 @@ aiModels:
   - Claude Opus 5.5
 ---
 
-## Half an hour and no idea what to do with it
+## The app I open every day
 
-Ask anyone how to get better at chess and you get the same list: do puzzles, learn your openings, play longer games, review them. All true. None of it tells you what to do tonight, when you sit down with thirty minutes and a cup of tea.
+I play most of my chess on Chess.com, and looking at it with a product builder's eye, it's one of my favourite products to learn from. It serves a beginner's first game, a titled player's preparation, a parent setting up a child's account and a fan watching a world championship, all in one clean, calm interface. There are features for every kind of player, yet a feature you don't need never gets in your way, and the one you do need is always easy to find. The small moments are a joy too, like the little celebration when Game Review calls your move brilliant.
 
-So most improving players bounce around. A few random puzzles, half an opening video, then "just one" blitz game that somehow turns into twelve. The rating doesn't move.
+So when I wanted to get better, I went all in. I took a Diamond membership and used everything: unlimited Game Review, lessons, puzzles, insights. I played a lot of games and solved a lot of puzzles. My rating settled into a plateau anyway.
 
-## Too much chess, not enough plan
+## What I was missing between the tools
 
-- **Decision fatigue.** There's more good material than anyone could finish. Picking what to study eats the time you meant to study with.
-- **Nothing connects.** Puzzles, openings and endgames live in different apps, so nothing builds on last week.
-- **Feedback that doesn't teach.** Most puzzle apps mark a wrong move with a red X. Why it was wrong is left as an exercise for the reader.
-- **It doesn't stick.** The line you learned in March is gone by May.
+Every tool was excellent on its own. What I was missing was the thread that ties them into a daily habit:
 
-## The bet: a road, not a library
+- **Tonight's half hour.** There's more good material than anyone could finish, and deciding what to train ate the time I had to train.
+- **Mistakes that come back.** Game Review shows me exactly where one game went wrong. Three games later the same kind of mistake shows up, and nothing has turned the first one into practice.
+- **Seeing my repertoire in my games.** I'd study an opening, then had no easy way to check whether I actually played it, or where I left it.
+- **A scoreboard beyond rating.** Rating is honest but slow and noisy. On a flat week it can't tell me which part of my game is getting better, or what to work on next.
+- **Making it stick.** The line I learned in March was gone by May.
 
-Instead of another library, build a **road**: 24 weeks from roughly 1600 to 2000, broken into sessions of about 30 minutes. Each week has a theme (forks, pins, the back rank, rook endgames…) and a checkpoint like "Hold the Philidor draw". Open it, do today's session, close it. The plan moves on, and you never have to decide what's next.
+## The bet: a road that learns from your games
 
-The hardest part was what to leave out. No course catalogue, no ads, no sign-up wall. The whole app, including every puzzle, line and lesson, is a single page on GitHub Pages.
+Not another place to play, but a training companion for the games you already play. chessroads gives you a **road**: 24 weeks from roughly 1600 to 2000, broken into sessions of about 30 minutes, each week with a theme (forks, pins, rook endgames…) and a checkpoint like "Hold the Philidor draw". In version 3.4 the road started listening to your games. Import them from Chess.com or Lichess, and your mistakes, your openings and your checkpoints shape what you practise next.
+
+The hardest part was what to leave out. No course catalogue, no ads, no sign-up wall, and no server analysing your games. Everything, including the engine analysis, runs in a single page on GitHub Pages.
 
 ## What a good day looks like
 
-You open chessroads, it tells you what to do, and half an hour later you close it knowing you did the right work. Mistakes come back until they stop being mistakes. And if you train on the laptop in the evening and on your phone on the commute, it's the same road on both.
+You open chessroads after last night's games. It already knows about the bishop you left hanging on move 8, and that exact position is in today's review. The opening you drifted out of is back in your drills. This week's checkpoint shows what's left to do. Half an hour later you close it knowing you did the right work, and next week you can see it working, even if your rating took a day off.
 
 ## What I built
 
-- **Seven sessions a week.** Tactics plus a study task, real rapid games to play and review with a thinking routine, and a review day for anything due.
+- **Your games, analysed in your browser.** Link a Chess.com or Lichess username (public game data, no password), or paste PGN from anywhere, including a game from over the board. Stockfish checks every move, names the kind of mistake, and shows your biggest leak across your last ten games, with a button to practise exactly that.
+- **Your mistakes become your puzzles.** Up to three positions from each game join your review queue and come back until you solve them cleanly. Each one remembers the game it came from, and any move Stockfish rates as just as strong is accepted.
+- **A repertoire that checks itself.** 26 lines for White and Black with a reason for every move, learn and drill modes, and spaced repetition. Every imported game now shows where it left your repertoire. Leave a line you've learned and it comes back for drilling; meet a sideline you don't cover and chessroads offers the matching line from an encyclopedia of 3,865 named openings.
+- **Checkpoints you can see.** Every weekly checkpoint is measured from your drills, lines, puzzles and games. Miss one and it stays on Today until you meet it. A skill profile tracks tactics, openings, endgames and real-game blunders, each with its trend.
+- **Seven sessions a week.** Tactics plus a study task, rapid games to play and import, and a review day for anything due.
 - **Puzzles that explain themselves.** Over 4,000 positions from real games in the Lichess open database, across 54 themes, with an adaptive puzzle rating. Play a wrong move and Stockfish plays the reply that refutes it, while the coach tells you what it costs.
-- **A repertoire that explains itself.** 26 lines for White and Black, with a reason for every move. Learn mode, drill mode, spaced repetition, and good alternative moves accepted instead of punished. Plus twelve opening traps and an encyclopedia of 3,865 named lines to play from either side.
 - **Lessons you play, not just read.** 12 middlegame and 8 endgame lessons with demos, quizzes and find-the-move positions. Endgames finish with drills against Stockfish: mate with king and rook, win the Lucena, hold the Philidor.
-- **Progress that follows you.** No account needed, since progress lives in your browser. Want it on every device? Sign in with Microsoft or a six-digit code sent to your email, with no password, and your progress syncs. You can see when it last synced, download your data, or delete it all from the same screen.
+- **Progress that follows you.** No account needed. Want it on every device? Sign in with Microsoft or a six-digit code sent to your email, with no password, and your progress syncs between the website and the iPhone app.
 
-> The hardest part of getting better isn't the training. It's deciding what to train today.
+> I didn't need more tools. I needed my own games to tell me what to practise tomorrow.
 
 ## Earning the right to be called a coach
 
 In a learning product, one false "you lose a knight" costs more trust than a crash. So I treated accuracy as the main feature:
 
 - **Honest coaching.** The coach works out what an exchange really costs before saying you lost material, and calls a reasonable move "not the idea of this lesson" instead of a blunder.
+- **Fair about your games.** A move only counts as a mistake if it cost at least one and a half pawns, and never when the game was already lost or still clearly won. The coach flags the moves that mattered, not the noise.
 - **Reviewed like a real product.** A full product and UX review with two simulated personas, a grandmaster and a novice, found 41 issues, from puzzles with no way out to progress counts that read 29/26. All 41 are fixed.
-- **Sync that never loses your work.** Signing in on a new device never overwrites a rating you earned, and chessroads asks before combining anyone else's progress with yours.
+- **Sync that never loses your work.** Signing in on a new device never overwrites a rating you earned, and games, puzzles and passed checkpoints from every device are kept.
 
 ## What happened
 
-A complete, free training course that fits in one web page, now with progress that follows you between devices. The question I set out to answer, "what should I do tonight?", has a one-button answer. The biggest lesson: in a learning product, accuracy is the feature.
+chessroads 3.4 closes the loop I was missing: play anywhere, import, practise your own mistakes, drill the lines that broke, and watch the week's checkpoint turn green. The question I started with, "what should I do tonight?", now has an answer that comes from my own games. Two lessons I'm keeping: in a learning product, accuracy is the feature, and the best training plan is the one that listens to how you actually play.
 
 ## What's next
 
-- Importing your real games from Lichess or chess.com, so the plan reacts to how you actually play.
+- The same Your games screens in the iPhone and iPad app (it already keeps and syncs everything you import).
+- Mistake kinds that know the exact motif (fork, pin, back rank) and link to that theme.
+- Time-use insights from the clock data in your games.
 - A beginner road, with easier puzzles below 1000.
-- A repertoire tree that covers more club-level sidelines.
