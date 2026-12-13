@@ -25,8 +25,8 @@ gallery:
     alt: Learning the Giuoco Piano in ChessRoads. A green arrow shows the next move, and a note explains that Black mirrors you with Bc5.
     caption: Every move in the repertoire comes with a reason, so you learn plans instead of memorising moves.
   - src: /projects/chessroads/today.webp
-    alt: The Today screen in dark mode, showing Week 1 of the 24-week road, today's three tasks, the weekly checkpoint with what it takes to pass, and a card to train on your own games.
-    caption: Open it, do today's session, close it. The plan remembers where you are, and every checkpoint is measured.
+    alt: The Today screen in dark mode on Week 1 of the Road to 2000. An Up next card offers the rated puzzles, 4 of 10 done, with a Continue button. Below it are today's three tasks, the first ticked off, and this week's goal of one blunder or fewer per game.
+    caption: Open it and do what's up next. The plan remembers where you are, and this week's goal is measured from your games.
 glance:
   problem: Improving players have great tools for playing, reviewing and practising, and nothing that turns last night's mistakes into tonight's training.
   user: Players rated roughly 1000–2200 online who play a lot but have stopped improving.
