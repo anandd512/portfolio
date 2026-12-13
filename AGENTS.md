@@ -195,7 +195,7 @@ channels so `rgb(var(--x) / <alpha>)` works. Tailwind maps them to `paper`, `pap
 | Order | Title (slug) | Status · Date | Featured | Demo | Repo |
 | --- | --- | --- | --- | --- | --- |
 | 0 | Artha (`wealth-manager`) | Windows + iOS · Oct 2026 | yes | GitHub releases ("Download for Windows") | anandd512/wealth-manager |
-| 1 | CardArena (`taash-table`) | Live · Mar 2026 | yes | Azure App Service ("Play now") | anandd512/cardgames |
+| 1 | CardArena (`cardarena`) | Live · Mar 2026 | yes | cardarena.azurewebsites.net ("Play now") | anandd512/cardarena |
 | 2 | ChessRoads (`chessroads`) | Live · Nov 2026 | no | anandd512.github.io/chessroads ("Start training") | anandd512/chessroads |
 | 3 | Drawesome (`drawesome`) | Live · Aug 2026 | no | anandd512.github.io/drawesome | anandd512/drawesome |
 | 4 | ELI5 (`eli5`) | Chrome & Edge extension · Aug 2026 | no | GitHub setup ("Install (2 min)") | anandd512/ELI5 |
@@ -212,12 +212,17 @@ Facts verified against the repos:
   budgets, savings goal). Optional zero-knowledge sync via Azure Functions + Cosmos DB: passwordless
   sign-in since v0.2.0, a random data key that new devices get by approval (matching 6-digit code)
   or a recovery key. AI models from commit history. Live stock price sync was removed, so it is not claimed.
-- **CardArena:** plain JavaScript client + Node/Express/Socket.IO. Server-authoritative state with
-  per-seat views; rooms are in memory. Nov 2026 redesign: invite links (`/t/<code>`), table lobby with
-  seat choice and per-seat AI, rematch / swap partners, optional sign-in, mutual friends with a
-  friends-only leaderboard, installable. The AI never sees other hands and beats the old bots in about
-  88% of Judgement rounds and 82% of decided Dehla Pakad rounds. Marvel avatars and arcade music were
-  removed; never show them in screenshots.
+- **CardArena** (never call it "taash" anywhere; the slug was renamed from `taash-table`, which
+  redirects)**:** plain JavaScript client + Node/Express/Socket.IO on Azure App Service
+  (cardarena.azurewebsites.net, repo anandd512/cardarena). Server-authoritative state with per-seat
+  views; rooms are in memory. Eight games: Judgement, Dehla Pakad, Badam Satti (2–6), Teen Do Paanch (3),
+  Cabo (2–6), Spades, Hearts, Bridge. Invite links (`/t/<code>`), table lobby with seat choice and
+  per-seat AI, rematch / swap partners, optional sign-in, mutual friends with a friends-only
+  leaderboard, installable. Practice tables have undo and "suggest a move"; every game has a tutorial,
+  first-play tips, deal replays, on-device stats with 14 achievements, English and Hindi, and recorded
+  card sounds (Kenney, CC0). Trump shows as a card on the felt. The AI never sees other hands and beats
+  the old bots in about 88% of Judgement rounds and 82% of decided Dehla Pakad rounds. Marvel avatars
+  and arcade music were removed; never show them in screenshots. The stats screenshot uses demo data.
 - **ChessRoads** (written with two capitals on the site; the repo, slug and app use `chessroads`)**:** a single `index.html` on GitHub Pages (no build, no longer installable or offline),
   plus an optional Azure Functions backend for accounts and progress sync. Move rules are the app's own
   code; move search is Stockfish 19 light (WebAssembly, Web Worker, loaded on first use). Content from

@@ -71,7 +71,7 @@ export const principles = [
     title: 'Be user zero',
     body: 'If I don’t feel the itch, I’ll build the wrong scratch.',
     receipt: 'CardArena started because my own college group had stopped playing.',
-    href: '/projects/taash-table/',
+    href: '/projects/cardarena/',
   },
   {
     title: 'Build the argument',
@@ -83,7 +83,7 @@ export const principles = [
     title: 'Cut to the core loop',
     body: 'Find the one thing the product must do in its first minute, then protect it from everything else.',
     receipt: 'CardArena’s MVP had one job: shared link to dealt hand in under a minute.',
-    href: '/projects/taash-table/',
+    href: '/projects/cardarena/',
   },
   {
     title: 'Trust is a feature',
