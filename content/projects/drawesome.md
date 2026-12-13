@@ -1,11 +1,10 @@
 ---
 title: Drawesome
-summary: A browser whiteboard that tidies up after you. Connectors that stay attached, shapes that snap into line, optional text-to-diagram, and drawings that follow you to any device.
+summary: A browser whiteboard that does the tidying for you. Shapes snap into line and arrows stay attached, so the diagram gets drawn instead of abandoned.
 date: '2026-08'
 role: Product · Design · Build
 status: Live
 order: 3
-featured: false
 accent: '#2F7D74'
 tags:
   - Diagramming
@@ -17,14 +16,14 @@ cover:
 gallery:
   - src: /projects/drawesome/clean.webp
     alt: The same diagram in Drawesome's clean theme with crisp lines.
-    caption: Sketchy when you're thinking, clean when you're presenting. One toggle.
+    caption: Sketchy while you’re thinking, clean when you’re presenting. One toggle switches between them.
 glance:
-  problem: Diagramming tools make you choose between drawing fast and getting a crooked sketch, or formatting for longer than you think.
-  user: Anyone who explains how things flow, for work or for fun. Me included.
-  bet: If the tool handles alignment and connections, people will actually make the diagram.
-  cut: Formatting options, mandatory accounts and installs. Tidy by default beats infinitely configurable.
-  win: The idea in your head is on screen, looking like you meant it, before you lose the thought. And moving a box never breaks the diagram.
-  outcome: An install-free whiteboard that goes from idea to presentable diagram in seconds, with optional sign-in so your drawings are there on every device.
+  problem: Diagram tools make you choose between a fast, crooked sketch and a neat diagram that takes too long to make.
+  user: Anyone who explains how things flow, at work or for fun.
+  insight: People don’t skip diagrams because drawing is hard. They skip them because tidying up is tedious.
+  bet: If the tool handles alignment and connections, people will actually draw the diagram.
+  win: The idea in your head is on screen, looking like you meant it, before you lose the thought.
+  outcome: An install-free whiteboard with snapping, attached connectors, optional text-to-diagram and optional sync across devices.
 demoUrl: https://anandd512.github.io/drawesome/
 demoLabel: Open the whiteboard
 repoUrl: https://github.com/anandd512/drawesome
@@ -35,8 +34,8 @@ buildMetrics:
     value: Any modern browser
   - label: AI features
     value: Optional
-  - label: Sync
-    value: Optional, no passwords
+  - label: Sign-in
+    value: Optional
 techStack:
   - React 18
   - TypeScript
@@ -54,49 +53,46 @@ aiModels:
   - Claude Opus 5.5
 ---
 
-## The diagram that never got drawn
+## Discovery | The diagram that never got drawn
 
-I'm forever sketching how things flow: a request bouncing between services, a user journey, who calls whom. More often than I'd like to admit, I'd open a diagramming tool, fiddle for a few minutes, and give up with a paragraph of text instead. The diagram that would have cleared things up never got drawn.
+I sketch how things flow all the time: a request moving between services, a user journey, who calls whom. Too often I’d open a diagramming tool, fiddle for a few minutes, then give up and write a paragraph instead. The diagram that would have made things clear never got drawn.
 
-## Three small taxes
+## The problem | Three small taxes
 
 Every tool I tried charged at least one of these:
 
-- **The crooked-sketch tax.** Freehand tools are fast, but the boxes wobble and the arrows wander, so the result looks careless.
-- **The fiddle tax.** Precise editors make you place everything by hand. Move one box and you re-route every arrow attached to it. A five-second idea becomes a five-minute chore.
-- **The blank-page tax.** Menus, panels and modes to learn before you can draw anything. By the time you find the right tool, the thought is gone.
+- **The crooked-sketch tax.** Freehand tools are fast, but boxes wobble and arrows wander, so the result looks careless.
+- **The fiddle tax.** Precise editors make you place everything by hand. Move one box and you re-route every arrow attached to it.
+- **The blank-page tax.** Menus, panels and modes to learn before you can draw anything.
 
-Each one is small. Together they're enough to make people not bother.
+Each one is small. Together they’re enough to make people not bother.
 
-## The bet: let the tool do the tidying
+## Insight | Tidying, not drawing, is the bottleneck
 
-If the tool handles alignment, connections and formatting, the person can stay on the idea. So I made tidy the default rather than an option:
+Freehand tools had already made drawing fast. What slowed people down was everything after: lining things up, re-routing arrows, resizing text. Take that work away and the fast path and the neat path become the same path.
 
-- **Snapping is always on** and tools stay selected, which removes the little decisions that slow down the common case.
-- **Grow the shape, not shrink the thought.** Labels wrap at the chosen size and the shape grows to fit, instead of the text shrinking until no one can read it.
-- **Magnetic, not bossy.** Guides help when you're close and get out of the way when you place something on purpose.
-- **AI stays optional.** The whiteboard is complete without a model. AI controls only appear once you connect one.
+## Options and the bet | Tidy by default
 
-## The moment I was designing for
+- **More formatting options** help people who already enjoy formatting, and add menus for everyone else.
+- **Templates** are quick when your idea fits one, and a detour when it doesn’t.
+- **Making tidy the default** means snapping is always on, arrows stay attached to shapes, and labels grow the shape instead of shrinking the text.
 
-You think "it goes from here, to there, then splits three ways", and a minute later it's on the screen looking like you meant it. You rearrange it twice and nothing comes apart. And the drawing is still there tomorrow, on whichever computer you open.
+I chose the third. AI stays optional: the whiteboard is complete without it, and the AI controls only appear once you connect a model of your own.
 
-## What I built
+## Success metrics | Did the diagram get drawn?
 
-- **Smart connectors** that attach to shapes and follow them as you move things around.
-- **Magnetic guides** that line up edges and centres without pixel-by-pixel nudging.
-- **Auto-fitting labels** that wrap at a readable size and grow the shape to fit.
+- **The diagram gets finished** in the time the thought lasts, instead of turning into a paragraph.
+- **Rearranging is safe.** Moving a box never breaks the diagram.
+- **It’s still there tomorrow,** on whichever computer you open.
+
+## What I built | The tool does the tidying
+
+- **Connectors that stay attached** and follow shapes as you move them.
+- **Magnetic guides** that line up edges and centres when you’re close, and let go when you place something on purpose.
+- **Labels that wrap and grow the shape** instead of shrinking until no one can read them.
 - **Text-to-diagram.** Type a flow like `Order -> Ship, Invoice, Notify` and get a laid-out diagram, once you connect an AI model.
-- **Quick-node spawning, named frames, presentation mode, images, links, and JSON import and export**, to take a diagram from first thought to something you can present and reuse.
-- **Drawings that follow you.** A whiteboard that lives in one browser is one cleared cache away from losing everything. Now you can sign in with Microsoft or a code sent to your email, with no password, and your drawings are backed up and kept in step across devices. Without signing in, everything still works and stays in your browser.
+- **Sync as a backup, not a requirement.** Sign in with Microsoft or a code sent by email to keep drawings on every device. Without signing in, everything works and stays in your browser.
 
-> The diagram you actually draw beats the perfect one you don't.
+## Outcome and lessons | Less to do, more gets drawn
 
-## Trade-offs I'd make again
-
-- **Sync is a backup, not a dependency.** Editing happens in the browser, so it works offline, and nothing unsynced is ever dropped.
-- **The newest real edit wins.** Drawings remember when you last changed them, not opened them, so a stale laptop can't overwrite this morning's work.
-
-## What happened
-
-A self-hostable, install-free tool that turns an idea into a presentable diagram in seconds, and now keeps your drawings safe across devices. It reinforced a product lesson I keep relearning: taking formatting work away creates more value than adding formatting options.
+An install-free tool that turns an idea into a presentable diagram in seconds, and keeps it safe across devices. It taught me something I keep relearning: taking work away from people often creates more value than giving them more options.

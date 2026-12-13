@@ -1,26 +1,31 @@
 /**
  * -----------------------------------------------------------------------------
  * SITE CONFIG — edit everything about "you" here in one place.
- * Names, links, nav, and all section copy read from this file.
- *
- * Note: this site is deliberately about side projects only. Keep employer,
- * job titles, career history and education out of it.
+ * Names, links, nav, and all home-page copy read from this file.
  * -----------------------------------------------------------------------------
  */
 
 export const site = {
   name: 'Anand Deshpande',
   firstName: 'Anand',
-  title: 'Product builder & tinkerer',
+  title: 'Product manager',
   location: 'Bengaluru, India',
   url: 'https://ananddeshpande.in',
   description:
-    'Anand Deshpande builds small, real products with AI: a private finance app, a multiplayer card table, a chess trainer, a whiteboard, a reading companion, and a Pacman with opinionated ghosts.',
+    'Anand Deshpande is a product manager at Microsoft, working on security for OAuth apps, cloud identities and AI agents. He came to product from engineering, and builds small products on the side.',
 
-  // The hero headline. Wrap the phrase you want highlighted in {{ }}.
-  heroHeadline: 'Weekend projects, {{shipped like real products.}}',
+  // The hero. Wrap a phrase in {{ }} to set it in italics.
+  heroHeadline: 'I like problems that don’t have {{a playbook yet.}}',
   heroSub:
-    'I turn small personal itches into real, working products with AI-assisted development. So far: a private finance app, a card table for scattered friends, a chess trainer, a whiteboard, a reading companion, and a Pacman with opinionated ghosts.',
+    'I’m a product manager at Microsoft, working on security for the apps, cloud identities and AI agents that now sign in to companies alongside people. I came to product from engineering, and I still build things on weekends, mostly to understand them better.',
+
+  // Short facts shown under the hero.
+  facts: [
+    { label: 'Now', value: 'Product manager, Microsoft' },
+    { label: 'Working on', value: 'Security for OAuth apps, cloud identities and AI agents' },
+    { label: 'Before', value: 'Three years as a software engineer, building consumer products' },
+    { label: 'Studied', value: 'MBA, XLRI' },
+  ],
 
   // Contact + social. Leave a value empty ('') to hide that link.
   email: 'anandd512@gmail.com',
@@ -29,14 +34,13 @@ export const site = {
     github: 'https://github.com/anandd512',
   },
 
-  // Footer / contact
   contact: {
-    eyebrow: 'Your move',
-    heading: 'Let’s talk',
-    body: 'Building something, want to compare notes, or ready to defend your Judgement bidding strategy? I’d love to hear from you, and I do reply.',
-    copied: 'Copied. Talk soon!',
+    eyebrow: 'Contact',
+    heading: 'Say hello',
+    body: 'Happy to talk about identity security, early-stage products, or something you’re building on the side. Email works best.',
+    copied: 'Copied',
   },
-  footerNote: 'Built with Next.js and a lot of AI. Every word reviewed by a human.',
+  footerNote: 'Built by me, with help from AI.',
 } as const;
 
 export type NavItem = { label: string; href: string; id?: string };
@@ -44,75 +48,27 @@ export type NavItem = { label: string; href: string; id?: string };
 // `id` ties a link to a home-page section for the active-section highlight.
 export const nav: NavItem[] = [
   { label: 'Work', href: '/#work', id: 'work' },
-  { label: 'How I think', href: '/#principles', id: 'principles' },
-  { label: 'About', href: '/#about', id: 'about' },
-  { label: 'Writing', href: '/blog/' },
+  { label: 'Side projects', href: '/#projects', id: 'projects' },
+  { label: 'Contact', href: '/#contact', id: 'contact' },
 ];
+
+/**
+ * AT WORK — the day job, in plain words.
+ */
+export const dayJob = {
+  eyebrow: 'At work',
+  heading: 'The newest users at work {{aren’t people.}}',
+  paragraphs: [
+    'Every time someone clicks “Allow” to let an app into their work account (that’s OAuth), the app gets access of its own, often long after the person has forgotten about it. Add cloud identities, the accounts software uses to sign in to other software, and now AI agents that act on someone’s behalf, and you get the fastest-growing population in most companies. None of them have a desk, a manager or a last day.',
+    'At Microsoft, I build security products for this population. It’s zero-to-one work: the technology changes month to month, customers are still working out what they need, and some basic questions don’t have industry answers yet. So most of the job is the basics, done often: talking to customers, letting data settle debates, and shipping early enough to learn.',
+  ],
+};
 
 /**
  * SIDE PROJECTS section header.
  */
-export const work = {
+export const projectsSection = {
   eyebrow: 'Side projects',
-  heading: 'Things I built because I couldn’t stop thinking about them.',
-  sub: 'They all work. Mostly.',
-};
-
-/**
- * HOW I THINK — principles, each backed by a real example on this site.
- */
-export const principlesSection = {
-  eyebrow: 'How I think',
-  heading: 'Four habits, with receipts.',
-};
-
-export const principles = [
-  {
-    title: 'Be user zero',
-    body: 'If I don’t feel the itch, I’ll build the wrong scratch.',
-    receipt: 'CardArena started because my own college group had stopped playing.',
-    href: '/projects/cardarena/',
-  },
-  {
-    title: 'Build the argument',
-    body: 'A clickable prototype settles in a day what a doc debates for a month.',
-    receipt: 'Why I ship playable prototypes instead of decks.',
-    href: '/blog/playable-prototypes/',
-  },
-  {
-    title: 'Cut to the core loop',
-    body: 'Find the one thing the product must do in its first minute, then protect it from everything else.',
-    receipt: 'CardArena’s MVP had one job: shared link to dealt hand in under a minute.',
-    href: '/projects/cardarena/',
-  },
-  {
-    title: 'Trust is a feature',
-    body: 'Especially once AI is involved. Make it optional, keep data where it belongs, let people bring their own keys.',
-    receipt: 'Artha encrypts everything on your own devices, and its AI is bring-your-own-key.',
-    href: '/projects/wealth-manager/',
-  },
-];
-
-/**
- * ABOUT section copy.
- */
-export const about = {
-  eyebrow: 'About',
-  heading: 'Prototyping is how I think.',
-  paragraphs: [
-    'I’m Anand. I like ideas best once they’re clickable. A working prototype answers questions a document can only argue about, and it’s a lot more fun to share.',
-    'Most of what I build starts with a small personal itch: friends scattered across cities, documents scattered across inboxes, jargon I kept having to look up. Solving my own problem first keeps me honest about whether it’s a real one.',
-    'AI-assisted development turned my “someday” list into a “this weekend” list. My weekends have not recovered.',
-  ],
-  // Little tags shown under the about text.
-  interests: ['Judgement (the card game, mostly)', 'Puzzles', 'Game mechanics', 'Systems thinking'],
-};
-
-/**
- * WRITING section header.
- */
-export const writing = {
-  eyebrow: 'Writing',
-  heading: 'Thinking out loud, occasionally in full sentences.',
-  description: 'Notes on product, building, and learning in public.',
+  heading: 'I understand an idea better {{once I’ve built it.}}',
+  sub: 'AI-assisted development makes it possible to try one over a weekend, so I do. Each project is written up the way I’d write up a product at work: what I noticed, the bet, how I’d know it worked, and what happened.',
 };

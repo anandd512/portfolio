@@ -4,11 +4,11 @@ export default function NotFound() {
   return (
     <main id="main" className="flex min-h-[100svh] items-center justify-center px-6 text-center">
       <div>
-        <p className="font-mono text-sm uppercase tracking-[0.14em] text-accent">404</p>
-        <h1 className="mt-4 font-display text-[clamp(2.4rem,6vw,4.2rem)] font-semibold tracking-[-0.045em]">
-          This page got <span className="serif-accent">dealt out.</span>
+        <p className="eyebrow">404</p>
+        <h1 className="display mt-4 text-[clamp(2.6rem,6vw,4.4rem)] leading-tight">
+          Nothing here, <em className="serif-accent">yet.</em>
         </h1>
-        <p className="mt-4 text-ink-soft">The link’s broken or the page moved. Let’s get you back to the table.</p>
+        <p className="mt-4 text-ink-soft">The link may be broken, or the page may have moved.</p>
         <Link href="/" className="btn btn-primary mt-8">
           ← Back home
         </Link>

@@ -5,87 +5,86 @@
 # Files starting with "_" are ignored, so this template never publishes.
 # ---------------------------------------------------------------------------
 title: Project Title
-summary: One sentence that explains what it is and why it matters.
+summary: One plain sentence on what it is and who it helps.
 date: '2026-01'            # 'YYYY-MM', shown as "Jan 2026"
-role: Product · Build · Ship
-status: Live            # short chip text: Live, Windows app, Playable here...
+role: Product · Design · Build
+status: Live            # short text: Live, Windows app, Playable here...
 order: 99               # lower numbers appear first
-featured: false         # true = wide tile on the home page and in the hero stack
-accent: '#C05B3F'       # tints the card, screenshot frame and labels
+accent: '#C05B3F'       # tints the screenshot frame and stage labels
 tags:
   - Tag One
-  - Tag Two
-cover:                  # put images in public/projects/<slug>/ (1600x1000 WebP works well)
+cover:                  # put images in public/projects/<slug>/ (1600x1000 WebP)
   src: /projects/my-project/cover.webp
   alt: Describe what the screenshot shows.
-gallery:                # optional extra screenshots on the detail page
+gallery:                # optional; every screenshot opens in the full-screen viewer
   - src: /projects/my-project/second.webp
     alt: Describe the screenshot.
-    caption: Optional one-line caption.
-glance:                 # the PM-lens "At a glance" panel. Any field can be omitted.
+    caption: Optional one-line caption, shown under it and in the viewer.
+glance:                 # the "In brief" grid. Any field can be omitted.
   problem: What was broken, for whom.
   user: Who it's for.
+  insight: The non-obvious thing you realised about the problem.
   bet: The one assumption the product rests on.
-  cut: What you deliberately left out.
   win: What success means for the person using it. Value, not engineering KPIs; no forced numbers.
   outcome: What happened.
 demoUrl: https://your-live-demo.example.com   # optional; shows a "Try it" button
-demoLabel: Try it live                        # optional; customize for installs, downloads, etc.
+demoLabel: Try it                             # optional; customise for installs, downloads, etc.
 repoUrl: https://github.com/you/repo          # optional; shows "Source"
 embedUrl: /play/my-project/                   # optional; embeds a playable demo on the page
-buildMetrics:
-  - label: Built in
+buildMetrics:           # keep to 3–4 facts
+  - label: First version
     value: 2 weeks
-  - label: Runs on
-    value: Any browser
 techStack:
   - TypeScript
-  - React
 aiModels:               # optional; only list models you actually used
   - Model name
 ---
 
 <!--
-Every project tells the same product story, in this order, but NEVER with these
-words as headings. Give each section a light, project-specific heading instead
-(e.g. "The group chat outlived the card table", "Three small taxes").
+Each `## Stage | Heading` becomes one numbered case-study section. The stage is
+the small product label (shown in the project's accent colour); the heading is
+a plain, specific sentence. Use the stages that fit, in roughly this order:
 
-  1. Where it started  : the moment you noticed the problem (discovery)
-  2. What hurt         : the concrete pain points, as bullets
-  3. The bet           : the strategy, and what you cut to protect it
-  4. What winning is   : success in user-value terms, not engineering metrics
-  5. What I built      : capabilities, each tied to a pain above
-  6. Trade-offs        : optional, the calls you'd make again
-  7. What happened     : the honest outcome. Never add version numbers or a "What's next" / roadmap section.
+  Discovery            : the moment you noticed the problem
+  The problem          : the obstacles, as 3–4 bullets
+  Insight              : the non-obvious realisation that reframes the problem
+  Options and the bet  : 2–3 paths, what each costs, which you chose and what you cut
+  Success metrics      : how you'd know it worked, in user-value terms (no KPIs, no forced numbers)
+  Proof of concept     : the smallest version that tested the bet, then how it grew
+  What I built         : capabilities, each tied to a problem above (stay strategic, no feature specs)
+  Key challenge / Trade-offs / Lessons : optional
+  Outcome and lessons  : the honest result and what you'd carry forward
+
+Never mention version numbers or what's next. Explain any jargon in plain words.
 -->
 
-## Where it started (rename me)
+## Discovery | A plain heading about where it started
 
 The moment you noticed the itch. Who had it, and why you cared.
 
-## What hurt (rename me)
+## The problem | A plain heading about what was hard
 
-- The concrete pain points, one per bullet.
+- The obstacles, one per bullet.
 
-## The bet (rename me)
+## Insight | The realisation
 
-The one idea the product rests on, and what you cut to protect it.
+One or two sentences.
 
-## What winning looks like (rename me)
+## Options and the bet | The choice you made
 
-One or two sentences, in terms of what the user gets. No KPIs.
+- **Option one** and what it would cost.
+- **Option two** and what it would cost.
 
-## What I built
+What you chose, and what you left out on purpose.
 
-- Bullet the key capabilities, each answering a pain above.
+## Success metrics | How you'd know
 
-> A pull-quote: the one line you'd want a reader to remember.
+- What the person using it gets.
 
-## Trade-offs I'd make again
+## Proof of concept | The first version
 
-- Optional. The interesting product calls, and why.
+What it tested, and what happened next.
 
-## What happened
+## Outcome and lessons | What happened
 
 The honest outcome, and what you learned.
-

@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
-import readingTime from 'reading-time';
 
 const CONTENT_DIR = path.join(process.cwd(), 'content');
 
@@ -14,12 +13,12 @@ export type BuildMetric = { label: string; value: string };
 
 export type ProjectImage = { src: string; alt: string; caption?: string };
 
-/** The PM-lens summary shown in the "At a glance" panel. */
+/** The "In brief" summary at the top of a project page. */
 export type ProjectGlance = {
   problem?: string;
   user?: string;
+  insight?: string;
   bet?: string;
-  cut?: string;
   /** What success means for the person using it, in plain words. Value, not engineering KPIs. */
   win?: string;
   outcome?: string;
@@ -35,7 +34,6 @@ export type ProjectMeta = {
   status: string;
   tags: string[];
   accent: string;
-  featured: boolean;
   order: number;
   cover?: ProjectImage;
   gallery: ProjectImage[];
@@ -77,7 +75,6 @@ export function getAllProjects(): Project[] {
         status: data.status ?? '',
         tags: data.tags ?? [],
         accent: data.accent ?? DEFAULT_ACCENT,
-        featured: Boolean(data.featured),
         order: Number(data.order ?? 999),
         cover: data.cover,
         gallery: data.gallery ?? [],
@@ -127,54 +124,22 @@ export function hexToRgbChannels(hex: string): string {
 }
 
 /** ---------------------------------------------------------------------------
- * BLOG / WRITING
- * Add a post by dropping a Markdown file into /content/blog.
+ * CASE STUDY
+ * A project's body is split on its `## ` headings. A heading written as
+ * `## Stage | Heading` gets a small stage label (Discovery, Insight, ...) next
+ * to a human heading, so the product thinking is visible at a glance.
  * ------------------------------------------------------------------------- */
-export type PostMeta = {
-  slug: string;
-  title: string;
-  summary: string;
-  date: string;
-  tags: string[];
-  draft: boolean;
-  readingTime: string;
-};
+export type CaseSection = { stage?: string; title: string; body: string };
 
-export type Post = PostMeta & { content: string };
-
-export function getAllPosts({ includeDrafts = false } = {}): Post[] {
-  return readCollection('blog')
-    .map((file) => {
-      const slug = file.replace(/\.md$/, '');
-      const raw = fs.readFileSync(path.join(CONTENT_DIR, 'blog', file), 'utf8');
-      const { data, content } = matter(raw);
-      return {
-        slug,
-        title: data.title ?? slug,
-        summary: data.summary ?? '',
-        date: String(data.date ?? ''),
-        tags: data.tags ?? [],
-        draft: Boolean(data.draft),
-        readingTime: readingTime(content).text,
-        content,
-      } satisfies Post;
-    })
-    .filter((p) => includeDrafts || !p.draft)
-    .sort((a, b) => (a.date < b.date ? 1 : -1));
-}
-
-export function getPost(slug: string): Post | undefined {
-  return getAllPosts({ includeDrafts: true }).find((p) => p.slug === slug);
-}
-
-export function formatDate(iso: string): string {
-  if (!iso) return '';
-  const d = new Date(`${iso}T00:00:00Z`);
-  if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    timeZone: 'UTC',
+export function parseCaseStudy(markdown: string): { intro: string; sections: CaseSection[] } {
+  const parts = markdown.split(/^## /m);
+  const intro = parts.shift()?.trim() ?? '';
+  const sections = parts.map((part) => {
+    const newline = part.indexOf('\n');
+    const heading = (newline === -1 ? part : part.slice(0, newline)).trim();
+    const body = newline === -1 ? '' : part.slice(newline + 1).trim();
+    const m = /^(.+?)\s+\|\s+(.+)$/.exec(heading);
+    return m ? { stage: m[1], title: m[2], body } : { title: heading, body };
   });
+  return { intro, sections };
 }

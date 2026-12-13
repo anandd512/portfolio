@@ -55,16 +55,13 @@ export function Nav() {
       }`}
     >
       <nav aria-label="Main" className="wrap flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="group flex items-center gap-2.5" aria-label={`${site.name}, home`}>
-          <span className="grid size-8 place-items-center rounded-full bg-ink font-mono text-[11px] font-semibold tracking-tight text-paper transition-transform duration-300 ease-smooth group-hover:-rotate-12">
-            AD
-          </span>
-          <span className="text-[15px] font-semibold tracking-[-0.01em]">{site.name}</span>
+        <Link href="/" className="flex items-center" aria-label={`${site.name}, home`}>
+          <span className="display text-[1.35rem] leading-none">{site.name}</span>
         </Link>
 
         <ul className="hidden items-center gap-1 md:flex">
           {nav.map((item) => {
-            const isActive = item.id ? active === item.id : pathname.startsWith(item.href);
+            const isActive = item.id ? active === item.id : false;
             return (
               <li key={item.href}>
                 <Link
@@ -81,14 +78,8 @@ export function Nav() {
           })}
         </ul>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
           <ThemeToggle />
-          <Link
-            href="/#contact"
-            className="hidden rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper transition-transform duration-300 ease-smooth hover:-translate-y-0.5 sm:inline-block"
-          >
-            Say hi
-          </Link>
           <button
             type="button"
             className="inline-flex size-9 items-center justify-center rounded-full text-ink hover:bg-ink/5 md:hidden"
@@ -117,9 +108,6 @@ export function Nav() {
               </li>
             ))}
           </ul>
-          <Link href="/#contact" onClick={() => setOpen(false)} className="btn btn-primary mt-4 w-full justify-center">
-            Say hi
-          </Link>
         </div>
       ) : null}
     </header>

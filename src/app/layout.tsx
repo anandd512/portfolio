@@ -69,6 +69,9 @@ const personJsonLd = {
   name: site.name,
   url: site.url,
   description: site.description,
+  jobTitle: 'Product manager',
+  worksFor: { '@type': 'Organization', name: 'Microsoft' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'XLRI' },
   address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
   sameAs: [site.links.linkedin, site.links.github].filter(Boolean),
 };

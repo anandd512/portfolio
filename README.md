@@ -1,14 +1,14 @@
 # Anand Deshpande · Portfolio
 
-Personal site for a product builder and tinkerer: side projects you can actually click, and the thinking behind them.
+Personal site of Anand Deshpande, a product manager working on identity security. It covers the day job in plain words, and side projects written up as short product case studies.
 
 **Live:** [ananddeshpande.in](https://ananddeshpande.in)
 
 ![Home page, light mode](docs/home-light.png)
 
-| Side projects | Project page |
+| Side projects | Project case study |
 | --- | --- |
-| ![Bento grid of side projects with real screenshots](docs/work.png) | ![CardArena project page with the At a glance panel](docs/project.png) |
+| ![Side projects listed with a screenshot each](docs/work.png) | ![CardArena case study with the In brief grid and numbered stages](docs/project.png) |
 
 ![Home page, dark mode](docs/home-dark.png)
 
@@ -16,7 +16,7 @@ Personal site for a product builder and tinkerer: side projects you can actually
 
 Next.js 16 (App Router, fully static export) · TypeScript · Tailwind CSS · Markdown content · self-hosted Geist + Instrument Serif · hosted on Azure Static Web Apps.
 
-No client-side animation library: reveals use CSS scroll-driven animations, so every page is fully readable without JavaScript.
+No client-side animation library: reveals use CSS scroll-driven animations, so every page is fully readable without JavaScript. The only interactive pieces are the theme toggle, the mobile menu, copy-email, and a full-screen screenshot viewer on project pages.
 
 ## Quick start
 
@@ -33,11 +33,10 @@ Everything is data-driven, so you rarely need to touch component code.
 
 | I want to change… | Edit this |
 | --- | --- |
-| Name, hero copy, links, contact copy | [`src/lib/site.ts`](src/lib/site.ts) → `site` |
-| Principles, About, section headings, nav | [`src/lib/site.ts`](src/lib/site.ts) |
+| Name, hero copy, facts, links, contact copy | [`src/lib/site.ts`](src/lib/site.ts) → `site` |
+| “At work” section, side-projects header, nav | [`src/lib/site.ts`](src/lib/site.ts) → `dayJob`, `projectsSection`, `nav` |
 | Add / edit a **project** | A `.md` file in [`content/projects/`](content/projects) (copy `_TEMPLATE.md`) |
 | Project screenshots | `public/projects/<slug>/` (1600×1000 WebP) |
-| Add / edit a **blog post** | A `.md` file in [`content/blog/`](content/blog) |
 | Colors / theme | CSS variables at the top of [`src/app/globals.css`](src/app/globals.css) |
 | Social preview images | `public/og/*.png` (1200×630) |
 

@@ -22,27 +22,21 @@ export function CopyEmail({ email, copiedText }: { email: string; copiedText: st
   };
 
   return (
-    <div className="relative inline-flex items-center gap-1 rounded-full border border-paper/20 bg-paper/5 p-1 pl-5">
-      <a href={`mailto:${email}`} className="font-mono text-sm text-paper/90 hover:text-paper">
+    <div className="relative inline-flex max-w-full items-center gap-1 rounded-full border border-line/15 bg-card p-1 pl-5">
+      <a href={`mailto:${email}`} className="truncate font-mono text-sm text-ink/90 hover:text-ink">
         {email}
       </a>
       <button
         type="button"
         onClick={copy}
         aria-label={`Copy ${email}`}
-        className="ml-2 inline-flex items-center gap-1.5 rounded-full bg-paper px-3.5 py-2 text-sm font-medium text-ink transition-transform duration-300 ease-smooth hover:-translate-y-0.5"
+        className="ml-2 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ink px-3.5 py-2 text-sm font-medium text-paper transition-colors hover:bg-ink/85"
       >
         {copied ? <Check size={15} /> : <Copy size={15} />}
-        {copied ? 'Copied' : 'Copy'}
+        {copied ? copiedText : 'Copy'}
       </button>
-      <span
-        role="status"
-        aria-live="polite"
-        className={`pointer-events-none absolute -top-11 right-0 whitespace-nowrap rounded-full bg-accent px-3.5 py-1.5 text-sm font-medium text-white shadow-lg transition-all duration-300 ease-smooth ${
-          copied ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'
-        }`}
-      >
-        {copied ? copiedText : ''}
+      <span role="status" aria-live="polite" className="sr-only">
+        {copied ? `${copiedText}: ${email}` : ''}
       </span>
     </div>
   );
