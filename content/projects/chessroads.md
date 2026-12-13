@@ -1,6 +1,6 @@
 ---
-title: chessroads
-summary: A chess trainer that turns "get better at chess" into one 30-minute session a day, with a 24-week plan, real puzzles, and Stockfish showing you why a move fails.
+title: ChessRoads
+summary: A chess trainer that turns "get better at chess" into one 30-minute session a day, with 24-week roads to 1600, 2000 and 2400, real puzzles, and Stockfish showing you why a move fails.
 date: '2026-11'
 role: Product · Design · Build
 status: Live
@@ -13,33 +13,33 @@ tags:
   - Chess
 cover:
   src: /projects/chessroads/cover.webp
-  alt: A forks puzzle in chessroads after a wrong move. A red arrow shows the opponent's reply, and the coach says "Not the move. Your opponent replies Kxf2, and you come out about 4 pawns down."
+  alt: A forks puzzle in ChessRoads after a wrong move. A red arrow shows the opponent's reply, and the coach says "Not the move. Your opponent replies Kxf2, and you come out about 4 pawns down."
 gallery:
   - src: /projects/chessroads/games.webp
-    alt: The Your games screen in chessroads. Imported games from Chess.com and Lichess, with a diagnosis that names the biggest leak ("left material hanging") and a button to practise it, and an openings check that says "You left your Italian Game line at move 7".
-    caption: Import your games and chessroads tells you your biggest leak, and where your opening preparation broke.
+    alt: The Your games screen in ChessRoads. Imported games from Chess.com and Lichess, with a diagnosis that names the biggest leak ("left material hanging") and a button to practise it, and an openings check that says "You left your Italian Game line at move 7".
+    caption: Import your games and ChessRoads tells you your biggest leak, and where your opening preparation broke.
   - src: /projects/chessroads/mine.webp
     alt: A puzzle built from the player's own game. The coach says "Solved first try. In your game you played Nbd2. Bh4 was stronger, by about 4.2 pawns."
     caption: Your own mistakes come back as puzzles until you solve them cleanly.
   - src: /projects/chessroads/line.webp
-    alt: Learning the Giuoco Piano in chessroads. A green arrow shows the next move, and a note explains that Black mirrors you with Bc5.
+    alt: Learning the Giuoco Piano in ChessRoads. A green arrow shows the next move, and a note explains that Black mirrors you with Bc5.
     caption: Every move in the repertoire comes with a reason, so you learn plans instead of memorising moves.
   - src: /projects/chessroads/today.webp
     alt: The Today screen in dark mode, showing Week 1 of the 24-week road, today's three tasks, the weekly checkpoint with what it takes to pass, and a card to train on your own games.
     caption: Open it, do today's session, close it. The plan remembers where you are, and every checkpoint is measured.
 glance:
   problem: Improving players have great tools for playing, reviewing and practising, and nothing that turns last night's mistakes into tonight's training.
-  user: Players rated roughly 1400–1900 online who play a lot but have stopped improving.
+  user: Players rated roughly 1000–2200 online who play a lot but have stopped improving.
   bet: A short daily plan that learns from the games you already play beats a library of tools you have to stitch together yourself.
-  cut: A second place to play. No course catalogue, no mandatory account, no server. You keep playing where you love playing; chessroads does the training around it.
+  cut: A second place to play. No course catalogue, no mandatory account, no server. You keep playing where you love playing; ChessRoads does the training around it.
   win: You sit down with half an hour, know exactly what to do, and the positions you practise are the ones you got wrong last night.
-  outcome: A free 24-week course on the web and on iPhone and iPad. It imports your Chess.com or Lichess games, names every mistake by its motif, turns them into puzzles, shows how you use your clock, checks your openings and measures every weekly checkpoint.
+  outcome: Three free 24-week roads, to 1600, 2000 and 2400, on the web and on iPhone and iPad. It imports your Chess.com or Lichess games, names every mistake by its motif, turns them into puzzles, shows how you use your clock, checks your openings and measures every weekly checkpoint.
 demoUrl: https://anandd512.github.io/chessroads/
 demoLabel: Start training
 repoUrl: https://github.com/anandd512/chessroads
 buildMetrics:
   - label: Plan
-    value: 24 weeks, 7 sessions each
+    value: 3 roads, 24 weeks each
   - label: Your games
     value: Chess.com, Lichess or PGN
   - label: Puzzles
@@ -86,24 +86,24 @@ Every tool was excellent on its own. What I was missing was the thread that ties
 
 ## The bet: a road that learns from your games
 
-Not another place to play, but a training companion for the games you already play. chessroads gives you a **road**: 24 weeks from roughly 1600 to 2000, broken into sessions of about 30 minutes, each week with a theme (forks, pins, rook endgames…) and a checkpoint like "Hold the Philidor draw". And the road listens to your games: import them from Chess.com or Lichess, and your mistakes, your openings, your clock and your checkpoints shape what you practise next.
+Not another place to play, but a training companion for the games you already play. ChessRoads gives you a **road**: 24 weeks to 1600, 2000 or 2400, depending on where you start, broken into sessions of about 30 minutes, each week with a theme (forks, pins, rook endgames…) and a checkpoint like "Hold the Philidor draw". Each road keeps its place, so you can switch up a level and come back. And the road listens to your games: import them from Chess.com or Lichess, and your mistakes, your openings, your clock and your checkpoints shape what you practise next.
 
 The hardest part was what to leave out. No course catalogue, no ads, no sign-up wall, and no server analysing your games. Everything, including the engine analysis, runs in a single page on GitHub Pages.
 
 ## What a good day looks like
 
-You open chessroads after last night's games. It already knows about the bishop you left hanging on move 8 and the fork you missed on move 21, and both positions are in today's review. The opening you drifted out of is back in your drills. This week's checkpoint shows what's left to do. Half an hour later you close it knowing you did the right work, and next week you can see it working, even if your rating took a day off.
+You open ChessRoads after last night's games. It already knows about the bishop you left hanging on move 8 and the fork you missed on move 21, and both positions are in today's review. The opening you drifted out of is back in your drills. This week's checkpoint shows what's left to do. Half an hour later you close it knowing you did the right work, and next week you can see it working, even if your rating took a day off.
 
 ## What I built
 
 - **Your games, analysed in your browser.** Link a Chess.com or Lichess username (public game data, no password), or paste PGN from anywhere, including a game from over the board. Stockfish checks every move and names the motif behind each mistake, like a fork you missed or a back-rank mate you allowed. Your biggest leak across your last ten games comes with a button to practise exactly that theme.
 - **Your mistakes become your puzzles.** Up to three positions from each game join your review queue and come back until you solve them cleanly. Each one remembers the game it came from, and any move Stockfish rates as just as strong is accepted.
 - **How you use your clock.** From the clock data in your games: time per move, mistakes made in time trouble or in a hurry, how much of your clock the opening takes, and one tip for the biggest problem.
-- **A repertoire that checks itself.** 26 lines for White and Black with a reason for every move, learn and drill modes, and spaced repetition. Every imported game now shows where it left your repertoire. Leave a line you've learned and it comes back for drilling; meet a sideline you don't cover and chessroads offers the matching line from an encyclopedia of 3,865 named openings.
+- **A repertoire that checks itself.** 26 lines for White and Black with a reason for every move, learn and drill modes, and spaced repetition. Every imported game now shows where it left your repertoire. Leave a line you've learned and it comes back for drilling; meet a sideline you don't cover and ChessRoads offers the matching line from an encyclopedia of 3,865 named openings.
 - **Checkpoints you can see.** Every weekly checkpoint is measured from your drills, lines, puzzles and games. Miss one and it stays on Today until you meet it. A skill profile tracks tactics, openings, endgames and real-game blunders, each with its trend.
-- **Seven sessions a week.** Tactics plus a study task, rapid games to play and import, and a review day for anything due.
+- **Seven sessions a week.** Tactics plus a study task, rapid games to play and import, and a review day for anything due. On the road to 2400, calculation practice makes you play the whole line before it's checked.
 - **Puzzles that explain themselves.** Over 4,000 positions from real games in the Lichess open database, across 54 themes, with an adaptive puzzle rating. Play a wrong move and Stockfish plays the reply that refutes it, while the coach tells you what it costs.
-- **Lessons you play, not just read.** 12 middlegame and 8 endgame lessons with demos, quizzes and find-the-move positions. Endgames finish with drills against Stockfish: mate with king and rook, win the Lucena, hold the Philidor.
+- **Lessons you play, not just read.** 31 lessons, from opening principles and counting attackers for the road to 1600, to calculation, prophylaxis and imbalances for the road to 2400, with demos, quizzes and find-the-move positions. Endgames finish with drills against Stockfish: mate with king and rook, win the Lucena, hold the Philidor or the Vancura, mate with bishop and knight.
 - **Progress that follows you.** No account needed. Want it on every device? Sign in with Microsoft or a six-digit code sent to your email, with no password, and your progress syncs between the website and the iPhone and iPad app, which has every feature here, including Your games.
 
 > I didn't need more tools. I needed my own games to tell me what to practise tomorrow.
@@ -119,5 +119,5 @@ In a learning product, one false "you lose a knight" costs more trust than a cra
 
 ## What happened
 
-chessroads closes the loop I was missing: play anywhere, import, practise your own mistakes, drill the lines that broke, and watch the week's checkpoint turn green. The question I started with, "what should I do tonight?", now has an answer that comes from my own games. Two lessons I'm keeping: in a learning product, accuracy is the feature, and the best training plan is the one that listens to how you actually play.
+ChessRoads closes the loop I was missing: play anywhere, import, practise your own mistakes, drill the lines that broke, and watch the week's checkpoint turn green. The question I started with, "what should I do tonight?", now has an answer that comes from my own games. Two lessons I'm keeping: in a learning product, accuracy is the feature, and the best training plan is the one that listens to how you actually play.
 

@@ -196,7 +196,7 @@ channels so `rgb(var(--x) / <alpha>)` works. Tailwind maps them to `paper`, `pap
 | --- | --- | --- | --- | --- | --- |
 | 0 | Artha (`wealth-manager`) | Windows + iOS · Oct 2026 | yes | GitHub releases ("Download for Windows") | anandd512/wealth-manager |
 | 1 | CardArena (`taash-table`) | Live · Mar 2026 | yes | Azure App Service ("Play now") | anandd512/cardgames |
-| 2 | chessroads (`chessroads`) | Live · Nov 2026 | no | anandd512.github.io/chessroads ("Start training") | anandd512/chessroads |
+| 2 | ChessRoads (`chessroads`) | Live · Nov 2026 | no | anandd512.github.io/chessroads ("Start training") | anandd512/chessroads |
 | 3 | Drawesome (`drawesome`) | Live · Aug 2026 | no | anandd512.github.io/drawesome | anandd512/drawesome |
 | 4 | ELI5 (`eli5`) | Chrome & Edge extension · Aug 2026 | no | GitHub setup ("Install (2 min)") | anandd512/ELI5 |
 | 5 | Pacman, Rebuilt (`pacman`) | Playable here · Aug 2025 | no | /play/pacman/ (embedded) | anandd512/PACMAN |
@@ -204,7 +204,7 @@ channels so `rgb(var(--x) / <alpha>)` works. Tailwind maps them to `paper`, `pap
 Facts verified against the repos:
 
 - **Sign-in across apps (checked against the live `/api/auth/config` or `/api/auth/providers`,
-  Nov 2026):** CardArena, chessroads, Drawesome and Artha all offer **Microsoft or an emailed
+  Nov 2026):** CardArena, ChessRoads, Drawesome and Artha all offer **Microsoft or an emailed
   one-time code**. Google exists in code but is switched off everywhere, so it is not claimed.
   Sign-in is optional in every app.
 - **Artha:** Windows (Electron) + iOS (Expo / React Native). Desktop-only cash-flow ledger (AI reads
@@ -218,11 +218,12 @@ Facts verified against the repos:
   friends-only leaderboard, installable. The AI never sees other hands and beats the old bots in about
   88% of Judgement rounds and 82% of decided Dehla Pakad rounds. Marvel avatars and arcade music were
   removed; never show them in screenshots.
-- **chessroads:** a single `index.html` on GitHub Pages (no build, no longer installable or offline),
+- **ChessRoads** (written with two capitals on the site; the repo, slug and app use `chessroads`)**:** a single `index.html` on GitHub Pages (no build, no longer installable or offline),
   plus an optional Azure Functions backend for accounts and progress sync. Move rules are the app's own
   code; move search is Stockfish 19 light (WebAssembly, Web Worker, loaded on first use). Content from
-  the embedded data: 4,251 puzzles, 26 repertoire lines, 12 traps, 12 + 8 lessons, 3,865 encyclopedia
-  lines. Sessions are "about 30 minutes"; target players 1400–1900. All 41 review issues fixed. The
+  the embedded data: 4,251 puzzles, 26 repertoire lines, 12 traps, 4 + 15 + 12 lessons (foundations, middlegame,
+  endgame), 3,865 encyclopedia lines. Three 24-week roads (to 1600 from ~1200, to 2000 from ~1600, to 2400
+  from ~2000), each keeping its own place. Sessions are "about 30 minutes"; target players 1000–2200. All 41 review issues fixed. The
   review personas were simulated; always say so. AI model from commit trailers: Claude Opus 5.5.
 - **Drawesome:** text-to-diagram requires a connected AI model. Optional sign-in backs up drawings and
   syncs them across devices; it works fully signed out.
